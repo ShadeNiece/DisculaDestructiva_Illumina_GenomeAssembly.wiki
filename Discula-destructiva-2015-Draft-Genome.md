@@ -100,5 +100,15 @@ bash run_busco.sh
 
 ### 5. View BUSCO assembly statistics
 ```
----
+        --------------------------------------------------
+        |Results from dataset sordariomycetes_odb10       |
+        --------------------------------------------------
+        |C:95.1%[S:94.9%,D:0.2%],F:1.2%,M:3.7%,n:3817     |
+        |3632   Complete BUSCOs (C)                       |
+        |3624   Complete and single-copy BUSCOs (S)       |
+        |8      Complete and duplicated BUSCOs (D)        |
+        |45     Fragmented BUSCOs (F)                     |
+        |140    Missing BUSCOs (M)                        |
+        |3817   Total BUSCO groups searched               |
+        --------------------------------------------------
 ```
