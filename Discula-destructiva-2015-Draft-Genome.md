@@ -1,4 +1,6 @@
-## In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST.
+## In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST & BUSCO.
+
+## QUAST v5.0.2: Assembly Statistics
 
 ### 1. Make new directory to run QUAST
 ```
@@ -60,4 +62,40 @@ N75                         73088
 L50                         102
 L75                         217
 # N's per 100 kbp           284.46
+```
+
+## BUSCO v5.3.2: Assembly Statistics
+I went back to my main discula_draft_assembly directory 
+```
+cd /pickett_shared/projects/lwy647/discula_draft_assembly
+```
+
+### 1. Activate the BUSCO environment
+BUSCO is already installed, so I just activated the env
+```
+mamba activate busco
+```
+
+### 2. Run BUSCO
+```
+nano run_busco.sh
+```
+
+```
+busco \
+        -i discula70_53.scafSeq \
+        -m genome \
+        -l Sordariomyceta odb9 \
+        -c 15 \
+        --out discula70_53.scafSeq.BUSCO
+```
+I'm using the lineage, Sordariomyceta odb9, because that is the closest I can get to the Diaporthales order lineage. There is a Fungi odb10 lineage, but all links are broken so not usable.
+
+```
+bash run_busco.sh
+```
+
+### 5. View BUSCO assembly statistics
+```
+---
 ```
