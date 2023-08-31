@@ -85,11 +85,14 @@ nano run_busco.sh
 busco \
         -i discula70_53.scafSeq \
         -m genome \
-        -l Sordariomyceta odb9 \
+        -l sordariomycetes_odb10 \
         -c 15 \
         --out discula70_53.scafSeq.BUSCO
 ```
-I'm using the lineage, Sordariomyceta odb9, because that is the closest I can get to the Diaporthales order lineage. There is a Fungi odb10 lineage, but all links are broken so not usable.
+I'm using the lineage, sordariomycetes_odb10, because that is the closest I can get to the Diaporthales order lineage. You can search lineages to choose from using:
+```
+busco --list-datasets
+```
 
 ```
 bash run_busco.sh
