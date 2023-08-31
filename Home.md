@@ -6,23 +6,18 @@ cd /pickett_shared/projects/lwy647
 mkdir discula_draft_assembly
 cd discula_draft_assembly
 ```
-### 2. Copy draft assembly in Centaur to new `discula_draft_assembly` directory in Sphinx
-I logged into Centaur and 
-```
 
-```
-
-### 3. Install QUAST
+### 2. Install QUAST
 ```
 mamba create -n quast -c bioconda quast
 ```
 
-### 4. Activate the QUAST environment
+### 3. Activate the QUAST environment
 ```
 mamba activate quast
 ```
 
-### 5. Run QUAST
+### 4. Run QUAST
 ```
 nano run_quast.sh
 ```
@@ -38,4 +33,31 @@ screen -S run_quast
 bash run_quast.sh
 ```
 
-### 6. View QUAST assembly statistics
+### 5. View QUAST assembly statistics
+```
+cd quast_results/results_2023_08_31_17_25_15/report.txt
+```
+```
+Assembly                    discula70_53.scafSeq
+# contigs (>= 0 bp)         23334               
+# contigs (>= 1000 bp)      861                 
+# contigs (>= 5000 bp)      621                 
+# contigs (>= 10000 bp)     532                 
+# contigs (>= 25000 bp)     396                 
+# contigs (>= 50000 bp)     284                 
+Total length (>= 0 bp)      49127260
+Total length (>= 1000 bp)   46562189
+Total length (>= 5000 bp)   46005151
+Total length (>= 10000 bp)  45331316
+Total length (>= 25000 bp)  43137148
+Total length (>= 50000 bp)  39063927
+# contigs                   1008                
+Largest contig              668298
+Total length                46667427
+GC (%)                      50.00
+N50                         141734
+N75                         73088
+L50                         102
+L75                         217
+# N's per 100 kbp           284.46
+```
