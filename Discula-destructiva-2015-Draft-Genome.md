@@ -1,5 +1,5 @@
 ## Background
-This scaffold level assembly was constructed using SSRs in 2015. More information can be found in the Mantooth et. al paper. Genome size ~49 Mb. In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST & BUSCO.
+This scaffold level assembly was constructed using SSRs in 2015. More information can be found in the [2017 Mantooth et al. paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0180345). Genome size ~49 Mb. In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST & BUSCO.
 
 ## QUAST v5.0.2: Assembly Statistics
 
