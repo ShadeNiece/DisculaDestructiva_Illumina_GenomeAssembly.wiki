@@ -1,4 +1,5 @@
-## In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST & BUSCO.
+## Background
+This scaffold level assembly was constructed using SSRs in 2015. More information can be found in the Mantooth et. al paper. Genome size ~49 Mb. In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST & BUSCO.
 
 ## QUAST v5.0.2: Assembly Statistics
 
@@ -98,7 +99,7 @@ busco --list-datasets
 bash run_busco.sh
 ```
 
-### 5. View BUSCO assembly statistics
+### 3. View BUSCO assembly statistics
 ```
         --------------------------------------------------
         |Results from dataset sordariomycetes_odb10       |
@@ -112,3 +113,6 @@ bash run_busco.sh
         |3817   Total BUSCO groups searched               |
         --------------------------------------------------
 ```
+
+## Phase Genomics
+I sent the QUAST and BUSCO results to Phase to verify that this would work, and they were happy with the stats. I went forward with giving them this assembly, so they could map their Hi-C reads to it for QC. (Shade from the future): the assembly indeed worked great for mapping the Hi-C reads.
