@@ -1,26 +1,26 @@
 ## Background
-This scaffold level assembly was constructed in 2015 using Illumina short reads (never published on NCBI or anywhere else). More information can be found in the [2017 Mantooth et al. paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0180345). Genome size: ~49 Mb. In order to provide Phase Genomics a draft assembly to map sequences to, I am going to run some assembly statistics using QUAST & BUSCO.
+* This draft assembly was constructed ([Mantooth et al., 2017](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0180345)) using Illumina short reads from SSR sequencing (assembly never published on NCBI or anywhere else).
+* Estimated genome size: ~49 Mb.
+* Phase Genomics mapped raw Hi-C reads to this Illumina draft assembly prior to delivery of Hi-C reads.
+* Illumina  draft assembly quality was assessed (QUAST & BUSCO) before giving to Phase Genomics for mapping (documentation below).
 
-## QUAST v5.0.2: Assembly Statistics
+## Assembly Statistics
 
-### 1. Make new directory to run QUAST
-```
-cd /pickett_shared/projects/lwy647
-mkdir discula_draft_assembly
-cd discula_draft_assembly
-```
+<details><summary> QUAST v5.0.2: Assembly Statistics </summary>
 
-### 2. Install QUAST
+* Working Directory: `/pickett_shared/projects/lwy647/discula_draft_assembly`
+
+1. Install QUAST
 ```
 mamba create -n quast -c bioconda quast
 ```
 
-### 3. Activate the QUAST environment
+2. Activate the QUAST environment
 ```
 mamba activate quast
 ```
 
-### 4. Run QUAST
+3. Run QUAST
 ```
 nano run_quast.sh
 ```
@@ -36,9 +36,9 @@ screen -S run_quast
 bash run_quast.sh
 ```
 
-### 5. View QUAST assembly statistics
+4. View QUAST assembly statistics
 ```
-cd quast_results/results_2023_08_31_17_25_15/report.txt
+nano quast_results/results_2023_08_31_17_25_15/report.txt
 ```
 ```
 Assembly                    discula70_53.scafSeq
@@ -64,24 +64,27 @@ L50                         102
 L75                         217
 # N's per 100 kbp           284.46
 ```
+</p>
+</details>
 
-## BUSCO v5.3.2: Assembly Statistics
-I went back to my main discula_draft_assembly directory 
+<details><summary> BUSCO v5.3.2: Assembly Statistics </summary>
+
+* Working Directory: `cd /pickett_shared/projects/lwy647/discula_draft_assembly`
+
+1. Install BUSCO
 ```
-cd /pickett_shared/projects/lwy647/discula_draft_assembly
+mamba create -n busco -c bioconda busco
 ```
 
-### 1. Activate the BUSCO environment
-BUSCO is already installed, so I just activated the env
+2. Activate the BUSCO environment
 ```
 mamba activate busco
 ```
 
-### 2. Run BUSCO
+3. Run BUSCO
 ```
 nano run_busco.sh
 ```
-
 ```
 busco \
         -i discula70_53.scafSeq \
@@ -90,16 +93,12 @@ busco \
         -c 15 \
         --out discula70_53.scafSeq.BUSCO
 ```
-I'm using the lineage, sordariomycetes_odb10, because that is the closest I can get to the Diaporthales order lineage. You can search lineages to choose from using:
-```
-busco --list-datasets
-```
-
+* I'm using the lineage, sordariomycetes_odb10, because that is the closest I can get to the Diaporthales order lineage.
+* You can search lineages to choose from using `busco --list-datasets`.
 ```
 bash run_busco.sh
 ```
-
-### 3. View BUSCO assembly statistics
+4. View BUSCO assembly statistics
 ```
         --------------------------------------------------
         |Results from dataset sordariomycetes_odb10       |
@@ -113,6 +112,8 @@ bash run_busco.sh
         |3817   Total BUSCO groups searched               |
         --------------------------------------------------
 ```
+</p>
+</details>
 
-## Phase Genomics
-I sent the QUAST and BUSCO results to Phase to verify that this would work, and they were happy with the stats. I went forward with giving them this assembly, so they could map their Hi-C reads to it for QC. (Shade from the future): the assembly indeed worked great for mapping the Hi-C reads.
+## Phase Genomics Hi-C QC Results
+* [https://drive.google.com/file/d/12dZfz0Ps91c-ksEknLYje8UVpz8LYzhd/view?usp=share_link](https://drive.google.com/file/d/12dZfz0Ps91c-ksEknLYje8UVpz8LYzhd/view?usp=share_link)
